@@ -31,19 +31,24 @@ namespace DolgozatProject
             Assert.That(dolgozat.pontok[0], Is.EqualTo(-1));
         }
 
+        [Test]
         public void PontFelveszaLow()
         {
-
+            Assert.That(() => dolgozat.PontFelvesz(-2), Throws.TypeOf<ArgumentException>());
         }
 
+        [Test]
         public void PontFelveszHigh()
         {
-
+            Assert.That(() => dolgozat.PontFelvesz(101), Throws.TypeOf<ArgumentException>());
         }
 
+        [Test]
         public void MindenkiirtTrue()
         {
-
+            dolgozat.PontFelvesz(50);
+            dolgozat.PontFelvesz(90);
+            Assert.That(dolgozat.MindenkiMegirta(), Is.True);
         }
 
         public void MindenkiirtFalse()
