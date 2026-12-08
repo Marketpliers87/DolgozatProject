@@ -51,9 +51,14 @@ namespace DolgozatProject
             Assert.That(dolgozat.MindenkiMegirta(), Is.True);
         }
 
+        [Test]
         public void MindenkiirtFalse()
         {
-
+            dolgozat.PontFelvesz(40);
+            dolgozat.PontFelvesz(75);
+            dolgozat.PontFelvesz(80);
+            dolgozat.PontFelvesz(-1);
+            Assert.That(dolgozat.MindenkiMegirta(), Is.False);
         }
 
         public void MindenkiirtUres()
