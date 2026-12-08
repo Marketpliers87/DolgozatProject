@@ -124,7 +124,7 @@
                 {
                     return false;
                 }
-
+                
                 int nemIrtak = 0;
                 foreach (var p in pontok)
                 {
