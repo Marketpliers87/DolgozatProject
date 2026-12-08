@@ -61,9 +61,10 @@ namespace DolgozatProject
             Assert.That(dolgozat.MindenkiMegirta(), Is.False);
         }
 
+        [Test]
         public void MindenkiirtUres()
         {
-
+            Assert.That(dolgozat.MindenkiMegirta(), Is.False);
         }
 
         public void BukasCount()
