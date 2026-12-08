@@ -67,59 +67,93 @@ namespace DolgozatProject
             Assert.That(dolgozat.MindenkiMegirta(), Is.False);
         }
 
+        [Test]
         public void BukasCount()
         {
-
+            dolgozat.PontFelvesz(45);
+            dolgozat.PontFelvesz(10);
+            dolgozat.PontFelvesz(60);
+            dolgozat.PontFelvesz(39);
+            Assert.That(dolgozat.Bukas, Is.EqualTo(3));
         }
 
+        [Test]
         public void ElegsegesCount()
         {
-
+            dolgozat.PontFelvesz(55);
+            dolgozat.PontFelvesz(80);
+            dolgozat.PontFelvesz(59);
+            dolgozat.PontFelvesz(53);
+            Assert.That(dolgozat.Elegseges, Is.EqualTo(3));
         }
 
+        [Test]
         public void KozepesCount()
         {
-
+            dolgozat.PontFelvesz(67);
+            dolgozat.PontFelvesz(30);
+            Assert.That(dolgozat.Kozepes, Is.EqualTo(1));
         }
 
+        [Test]
         public void JoCount()
         {
-
+            dolgozat.PontFelvesz(99);
+            dolgozat.PontFelvesz(76);
+            Assert.That(dolgozat.Jo, Is.EqualTo(1));
         }
 
+        [Test]
         public void JelesCount()
         {
-
+            dolgozat.PontFelvesz(80);
+            dolgozat.PontFelvesz(82);
+            Assert.That(dolgozat.Jeles, Is.EqualTo(1));
         }
 
+        [Test]
         public void GyanusTrue()
         {
-
+            dolgozat.PontFelvesz(90);
+            dolgozat.PontFelvesz(95);
+            Assert.That(dolgozat.Gyanus(1), Is.True);
         }
 
+        [Test]
         public void GyanusFalse()
         {
-
+            dolgozat.PontFelvesz(90);
+            Assert.That(dolgozat.Gyanus(1), Is.False);
         }
 
+        [Test]
         public void GyanusInvalidParam()
         {
-
+            Assert.That(() => dolgozat.Gyanus(-1), Throws.TypeOf<ArgumentException>());
         }
 
+        [Test]
         public void ErvenytelenTrue()
         {
-
+            dolgozat.PontFelvesz(-1);
+            dolgozat.PontFelvesz(-1);
+            dolgozat.PontFelvesz(80);
+            Assert.That(dolgozat.Ervenytelen, Is.True);
         }
 
+        [Test]
         public void ErvenytelenFalse()
         {
-
+            dolgozat.PontFelvesz(-1);
+            dolgozat.PontFelvesz(50);
+            dolgozat.PontFelvesz(80);
+            Assert.That(dolgozat.Ervenytelen, Is.False);
         }
 
+        [Test]
         public void ErvenytelenUres()
         {
-        
+            Assert.That(dolgozat.Ervenytelen, Is.False);
         }
     }
 }
