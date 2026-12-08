@@ -27,7 +27,8 @@ namespace DolgozatProject
         [Test]
         public void PontFelveszHiany()
         {
-
+            dolgozat.PontFelvesz(-1);
+            Assert.That(dolgozat.pontok[0], Is.EqualTo(-1));
         }
 
         public void PontFelveszaLow()
