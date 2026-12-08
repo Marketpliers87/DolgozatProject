@@ -13,7 +13,7 @@
         {
             if (x < -1 || x > 100)
             {
-                throw new ArgumentException("A pontszám 0-100 közötti van, ha -1 nem írta meg");
+                throw new ArgumentException("A pontszám 0-100 közötti van, -1 ha nem írta meg");
             }
             pontok.Add(x);
         }

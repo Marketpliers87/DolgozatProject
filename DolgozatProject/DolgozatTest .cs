@@ -16,10 +16,15 @@ namespace DolgozatProject
             dolgozat = new Dolgozat();
         }
 
+        [Test]
         public void PontFelveszJo()
         {
-
+            dolgozat.PontFelvesz(75);
+            Assert.That(dolgozat.pontok[0], Is.EqualTo(75));
+            Assert.That(dolgozat.pontok, Has.Count.EqualTo(1));
         }
+
+        [Test]
         public void PontFelveszHiany()
         {
 
