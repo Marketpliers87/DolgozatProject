@@ -109,7 +109,32 @@
 
         public bool Gyanus(int kivalok)
         {
+            if (kivalok < 0)
+            {
+                throw new ArgumentException("A kiváló tanulók száma nem lehet negatív");
+            }
+            return Jeles > kivalok;
+        }
 
+        public bool Ervenytelen
+        {
+            get
+            {
+                if (pontok.Count == 0)
+                {
+                    return false;
+                }
+
+                int nemIrtak = 0;
+                foreach (var p in pontok)
+                {
+                    if (p == -1)
+                    {
+                        nemIrtak++;
+                    }
+                }
+                return nemIrtak >= (double)pontok.Count / 2;
+            }
         }
     }
 }
